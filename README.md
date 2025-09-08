@@ -126,26 +126,26 @@ The dashboard will open in your browser at `http://localhost:8501`
 ## **📸 Project Screenshots**
 
 ### Dashboard Overview & Key Metrics:
-![Dashboard Overview](assets/dashboard_overview.png)
+![Dashboard Overview](assets/dashboard_1.png)
 *Interactive dashboard showing key metrics and model performance*
 
 ### Country Development Distribution:
-![Country Distribution](assets/country_distribution.png)
+![Country Distribution](assets/dashboard_1.png)
 *Distribution of developed vs developing countries (90.7% developing, 9.33% developed)*
 
 ### Sample Data View:
-![Sample Data](assets/sample_data.png)
+![Sample Data](assets/dashboard_5.png)
 *Preview of economic indicators for different countries*
 
 ### Statistical Analysis:
-![Summary Statistics](assets/summary_statistics.png)
+![Summary Statistics](assets/dashboard_4.png)
 *Comprehensive statistical overview of all economic features*
 
 ### Feature Analysis & Distributions:
-![Feature Distributions](assets/feature_distributions.png)
+![Feature Distributions](assets/dashboard_3.png)
 *Interactive analysis of economic indicator distributions*
 
-![Data Analysis](assets/data_analysis.png)
+![Data Analysis](assets/dashboard_2.png)
 *Detailed feature analysis and correlations*
 
 ### Model Feature Importance Comparison:
@@ -155,13 +155,13 @@ The dashboard will open in your browser at `http://localhost:8501`
 <td width="50%">
 
 **XGBoost Model**
-![XGBoost Features](assets/xgboost_features.png)
+![XGBoost Features](assets/xgboost_feature_importance.png)
 
 </td>
 <td width="50%">
 
 **Decision Tree Model**
-![Decision Tree Features](assets/decision_tree_features.png)
+![Decision Tree Features](assets/decision_tree_feature_importance.png)
 
 </td>
 </tr>
@@ -169,13 +169,13 @@ The dashboard will open in your browser at `http://localhost:8501`
 <td width="50%">
 
 **Random Forest Model**
-![Random Forest Features](assets/random_forest_features.png)
+![Random Forest Features](assets/random_forest_feature_importance.png)
 
 </td>
 <td width="50%">
 
 **AdaBoost Model**
-![AdaBoost Features](assets/adaboost_features.png)
+![AdaBoost Features](assets/adaboost_feature_importance.png)
 
 </td>
 </tr>
