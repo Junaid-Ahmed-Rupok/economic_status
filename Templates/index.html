@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Economic Development Status Prediction</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .model-info {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .model-info span {
+            font-weight: bold;
+            color: #f39c12;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .form-container {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input {
+            padding: 12px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .form-group input:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .feature-hint {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .predict-btn {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(39, 174, 96, 0.3);
+        }
+        
+        .predict-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(39, 174, 96, 0.4);
+        }
+        
+        .predict-btn:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .result h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .prediction-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .confidence {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .explanation {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .explanation h3 {
+            margin-bottom: 10px;
+            color: #ecf0f1;
+        }
+        
+        .explanation ul {
+            list-style: none;
+        }
+        
+        .explanation li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .explanation li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .error {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            animation: shake 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+        
+        .developed-country {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%) !important;
+        }
+        
+        .developing-country {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌍 Economic Development Status Predictor</h1>
+            <p class="subtitle">AI-powered analysis using World Bank economic indicators</p>
+            <div class="model-info">
+                Model: <span>{{ model_info.model_name }}</span> | 
+                Accuracy: <span>{{ "%.1f"|format(model_info.cv_score * 100) }}%</span> |
+                Features: <span>{{ model_info.feature_count }}</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <form method="POST" action="/predict" id="predictionForm">
+                <div class="form-container">
+                    <div class="form-section">
+                        <h3 class="section-title">📊 Key Economic Indicators</h3>
+                        <div class="form-grid">
+                            {% for feature in features %}
+                            <div class="form-group">
+                                <label for="{{ feature }}">
+                                    {{ descriptions.get(feature, feature.replace('_', ' ').title()) }}
+                                </label>
+                                <input type="number" 
+                                       step="any" 
+                                       id="{{ feature }}" 
+                                       name="{{ feature }}"
+                                       placeholder="Enter value..."
+                                       {% if input_data and input_data.get(feature) %}
+                                       value="{{ input_data[feature] }}"
+                                       {% endif %}>
+                                <div class="feature-hint">{{ feature }}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="predict-btn" onclick="showLoading()">
+                    🔮 Predict Development Status
+                </button>
+            </form>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing economic indicators...</p>
+            </div>
+            
+            {% if prediction %}
+            <div class="result {{ 'developed-country' if prediction == 'Developed' else 'developing-country' }}">
+                <h2>🎯 Prediction Result</h2>
+                <div class="prediction-value">
+                    {{ "🏭" if prediction == "Developed" else "🌱" }} {{ prediction }} Country
+                </div>
+                <div class="confidence">
+                    Confidence: {{ confidence }}
+                </div>
+                
+                {% if explanation %}
+                <div class="explanation">
+                    <h3>📈 Key Contributing Factors:</h3>
+                    <ul>
+                        {% for factor in explanation %}
+                        <li>{{ factor }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+                
+                <p style="margin-top: 20px; opacity: 0.8;">
+                    This prediction is based on {{ model_info.feature_count }} economic and social indicators
+                    using the {{ model_info.model_name }} algorithm.
+                </p>
+            </div>
+            {% endif %}
+            
+            {% if error_message %}
+            <div class="error">
+                <h2>⚠️ Prediction Error</h2>
+                <p>{{ error_message }}</p>
+                <p style="margin-top: 10px; opacity: 0.8;">
+                    Please check your input values and try again.
+                </p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script>
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.querySelector('.predict-btn').style.display = 'none';
+        }
+        
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('input[type="number"]');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'scale(1.02)';
+                    this.parentElement.style.transition = 'transform 0.2s ease';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Auto-fill some sample data for demo
+            const sampleBtn = document.createElement('button');
+            sampleBtn.innerHTML = '📝 Fill Sample Data';
+            sampleBtn.type = 'button';
+            sampleBtn.className = 'predict-btn';
+            sampleBtn.style.background = 'linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%)';
+            sampleBtn.style.marginTop = '10px';
+            sampleBtn.onclick = fillSampleData;
+            
+            document.querySelector('.form-container').appendChild(sampleBtn);
+        });
+        
+        function fillSampleData() {
+            // Sample data for a developing country
+            const sampleData = {
+                'GDP_per_capita': 3500,
+                'Education_Index': 0.55,
+                'Urban_Population_Pct': 45,
+                'Life_expectancy': 68,
+                'Institutional_Strength_Base': 35
+            };
+            
+            Object.keys(sampleData).forEach(key => {
+                const input = document.getElementById(key);
+                if (input) {
+                    input.value = sampleData[key];
+                    input.style.background = '#e8f5e8';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
