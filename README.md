@@ -13,7 +13,7 @@ The project aims to:
 - Provide interactive visualization for insights using **Streamlit**.  
 - Deploy a user-friendly dashboard for real-time predictions.  
 
-This project uses **Random Forest** and **XGBoost** classifiers to achieve high accuracy and interpretability.  
+This project uses **Random Forest**, **XGBoost**, **Decision Tree**, and **AdaBoost** classifiers to achieve high accuracy and interpretability.  
 
 ---
 
@@ -42,15 +42,17 @@ economic-development-predictor/
 ├── requirements.txt
 ├── README.md
 └── assets/
-    ├── dashboard_prediction.png
-    ├── dashboard_analysis.png
+    ├── country_distribution.png
+    ├── sample_data.png
+    ├── summary_statistics.png
+    ├── feature_distributions.png
+    ├── data_analysis.png
     ├── dashboard_overview.png
-    ├── dashboard_insights.png
-    ├── dashboard_statistics.png
-    ├── feature_importance.png
+    ├── xgboost_features.png
+    ├── decision_tree_features.png
+    ├── random_forest_features.png
+    ├── adaboost_features.png
     ├── confusion_matrix.png
-    ├── learning_curve.png
-    ├── model_performance.png
     └── banner_screenshot.png
 ```
 
@@ -88,16 +90,16 @@ The target column classifies countries into two development categories:
 | Developed         |     1 |
 
 **Key Features Include:**
-- GDP per capita
-- Life expectancy
-- Education index
-- Healthcare expenditure
-- Internet users percentage
-- Mobile subscriptions
-- Urban population percentage
-- Renewable energy consumption
-- CO2 emissions
-- Unemployment rate
+- Institutional Strength Base
+- Education Index
+- Urban Population Percentage
+- Governance Average
+- GDP Per Capita
+- Population (in millions)
+- Regional indicators
+- Democratic Stability Base
+- Political Stability
+- Government Effectiveness
 
 ## **Usage**
 
@@ -108,45 +110,57 @@ streamlit run dashboard.py
 ```
 
 The dashboard provides comprehensive analytics and visualizations:
-- **Key Metrics**: Country distribution and model accuracy
-- **Data Analysis**: Interactive charts and feature importance
-- **Feature Distributions**: Detailed analysis of economic indicators
-- **Summary Statistics**: Statistical overview of the dataset
-- **Real-time Predictions**: Interactive country classification
+- **Key Metrics**: Country distribution (90.7% developing, 9.33% developed) and model accuracy (98.3%)
+- **Data Analysis**: Interactive charts and feature importance across multiple models
+- **Feature Distributions**: Detailed analysis of economic indicators with interactive filtering
+- **Summary Statistics**: Statistical overview of all 150 countries in the dataset
+- **Model Comparison**: Feature importance analysis for XGBoost, Decision Tree, Random Forest, and AdaBoost
 
 ## **Screenshots**
 
-### Dashboard Overview:
+### Dashboard Overview & Key Metrics:
 ![Dashboard Overview](assets/dashboard_overview.png)
 
-### Data Analysis & Predictions:
-![Dashboard Prediction](assets/dashboard_prediction.png)
-![Dashboard Analysis](assets/dashboard_analysis.png)
-![Dashboard Insights](assets/dashboard_insights.png)
-![Dashboard Statistics](assets/dashboard_statistics.png)
+### Country Development Distribution:
+![Country Distribution](assets/country_distribution.png)
+
+### Sample Data View:
+![Sample Data](assets/sample_data.png)
+
+### Summary Statistics:
+![Summary Statistics](assets/summary_statistics.png)
+
+### Feature Analysis:
+![Feature Distributions](assets/feature_distributions.png)
+![Data Analysis](assets/data_analysis.png)
+
+### Model Feature Importance:
+![XGBoost Features](assets/xgboost_features.png)
+![Decision Tree Features](assets/decision_tree_features.png)
+![Random Forest Features](assets/random_forest_features.png)
+![AdaBoost Features](assets/adaboost_features.png)
 
 ### Model Performance:
-![Feature Importance](assets/feature_importance.png)
 ![Confusion Matrix](assets/confusion_matrix.png)
-![Learning Curve](assets/learning_curve.png)
-![Model Performance](assets/model_performance.png)
 
 ## **Model Performance**
 
-| Model         | Accuracy | Precision | Recall | F1-score |
-|---------------|----------|-----------|--------|----------|
-| Random Forest | 0.94     | 0.94      | 0.94   | 0.94     |
-| XGBoost       | 0.92     | 0.92      | 0.92   | 0.92     |
-| SVM           | 0.89     | 0.89      | 0.89   | 0.89     |
+| Model         | Accuracy | Key Finding |
+|---------------|----------|-------------|
+| Best Model    | 98.3%    | Exceptional performance on test data |
+| Random Forest | 0.94     | Strong feature importance analysis |
+| XGBoost       | 0.92     | Robust gradient boosting performance |
+| Decision Tree | High     | Clear interpretability |
+| AdaBoost      | Good     | Effective ensemble learning |
 
 ## **Key Insights**
 
-- **GDP per capita** and **Life expectancy** are the strongest predictors of development status
-- **Education index** shows significant correlation with development classification
-- **Random Forest** achieves the highest accuracy at 94% with excellent cross-validation performance
-- **Feature selection** improved model performance by 8% while reducing complexity
-- The model successfully distinguishes between developed and developing countries with high confidence
-- **Healthcare expenditure** and **Internet penetration** are emerging as critical indicators
+- **Institutional Strength Base** is the most critical predictor across all models (importance: ~0.8 in XGBoost)
+- **Education Index** shows strong predictive power as the second most important feature
+- **98.3% model accuracy** demonstrates excellent classification performance
+- **90.7% of countries** in the dataset are classified as developing, showing global development distribution
+- **Democratic Stability** and **Regional factors** play significant roles in development classification
+- The model successfully distinguishes between developed and developing countries with minimal misclassification
 
 ## **Technical Details**
 
@@ -162,26 +176,26 @@ The dashboard provides comprehensive analytics and visualizations:
 - **Seaborn** for statistical visualizations
 
 ### Model Training Process:
-1. **Data Preprocessing**: Handling missing values and outliers
-2. **Feature Engineering**: Creating derived features and scaling
-3. **Feature Selection**: Using statistical methods and importance scores
-4. **Model Comparison**: Testing multiple algorithms with cross-validation
-5. **Hyperparameter Tuning**: Grid search and random search optimization
-6. **Model Evaluation**: Cross-validation and performance metrics analysis
-7. **Feature Importance Analysis**: Understanding key predictors
+1. **Data Preprocessing**: Handling missing values and feature engineering
+2. **Feature Selection**: Statistical analysis and importance scoring
+3. **Model Comparison**: Testing Random Forest, XGBoost, Decision Tree, and AdaBoost
+4. **Cross-validation**: Robust evaluation across multiple algorithms
+5. **Hyperparameter Tuning**: Optimization for best performance
+6. **Feature Importance Analysis**: Understanding key development predictors
 
 ### Dashboard Features:
-- **Interactive Visualizations**: Dynamic charts and plots
-- **Real-time Filtering**: Country and indicator selection
-- **Statistical Analysis**: Comprehensive data exploration
-- **Model Insights**: Feature importance and performance metrics
-- **Export Functionality**: Download results and visualizations
+- **Interactive Country Distribution**: Pie chart showing development status split
+- **Sample Data Explorer**: View and analyze individual country records
+- **Statistical Analysis**: Comprehensive summary statistics for all features
+- **Feature Distribution Analysis**: Interactive dropdown for exploring different indicators
+- **Multi-Model Comparison**: Feature importance across four different algorithms
+- **Performance Metrics**: Model accuracy and confusion matrix visualization
 
 ## **Future Work**
 
 - **Real-time Data Integration**: Connect with World Bank API for live updates
 - **Time-series Analysis**: Track development trends over time
-- **Advanced Models**: Implement ensemble methods and neural networks
+- **Advanced Models**: Implement deep learning and neural networks
 - **Geospatial Visualization**: Interactive world map with country classifications
 - **Cloud Deployment**: Deploy on Streamlit Cloud, Heroku, or AWS
 - **Additional Indicators**: Include environmental and social metrics
