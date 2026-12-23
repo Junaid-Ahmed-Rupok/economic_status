@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "economic-status"
+description = "Predict whether a country is high income without looking at its money"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sarder Junaid Ahmed", email = "junaidahmedrupok@gmail.com" }]
+dynamic = ["version"]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40", "plotly>=5.20"]
+dev = ["pytest>=8", "ruff>=0.6"]
+globe = ["playwright>=1.45"]
+
+[project.scripts]
+economic-status = "economic_status.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Junaid-Ahmed-Rupok/economic_status"
+
+[tool.setuptools.dynamic]
+version = { attr = "economic_status.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
