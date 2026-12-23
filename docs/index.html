@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economic Status: guess a country's wealth without its money</title>
+<meta name="description" content="An interactive globe. Pick a country, change how people live there, and watch a model blind to income change its mind.">
+<style>
+@font-face{font-family:"Young Serif";src:url("fonts/YoungSerif-Regular.ttf");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url("fonts/InstrumentSans-SemiBold.ttf");font-weight:600;font-display:swap}
+:root{--surface:#0C2130;--raised:#133042;--grid:#29495B;--ink:#EAF1EC;--muted:#9DB4B8;--high:#C98A1B;--other:#3C8DD0}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif}
+a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{max-width:1240px;margin:0 auto;padding:32px 24px 56px}
+h1{font:400 clamp(2rem,4.4vw,3.3rem)/1.1 "Young Serif",Georgia,serif;margin:0 0 12px;max-width:19ch;text-wrap:balance}
+.intro{color:var(--muted);max-width:62ch;margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:40px;align-items:start;margin-top:20px}
+.globe{position:relative}
+canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+.tip{position:absolute;pointer-events:none;background:var(--raised);padding:8px 12px;font-size:14px;line-height:1.4;border-radius:4px;opacity:0;white-space:nowrap}
+.tip b{display:block}
+.legend{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;justify-content:center}
+.ramp{width:clamp(80px,28%,170px);height:10px;border-radius:5px;background:linear-gradient(90deg,#3C8DD0,#51616B,#E0A23A)}
+label.pick{display:block;font-weight:600;margin-bottom:6px}
+select{width:100%;font:inherit;color:var(--ink);background:var(--raised);border:1px solid var(--grid);border-radius:4px;padding:10px 12px}
+.verdict{margin:22px 0 4px;font:400 1.55rem/1.25 "Young Serif",Georgia,serif;min-height:2.5em}
+.meter{height:12px;background:var(--raised);border-radius:4px;position:relative;margin:12px 0 6px}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--other)}
+.meter::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;border-left:2px dashed var(--muted)}
+.fact{color:var(--muted);font-size:14px;margin:0 0 20px}
+.sliders{list-style:none;margin:0;padding:0}
+.sliders li{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:9px 0;border-top:1px solid var(--grid);font-size:14px}
+.sliders output{color:var(--muted);font-variant-numeric:tabular-nums}
+.sliders input{grid-column:1/-1;width:100%;accent-color:var(--high);margin:6px 0 0;height:20px}
+button{font:inherit;font-weight:600;color:var(--surface);background:var(--ink);border:0;border-radius:4px;padding:10px 16px;cursor:pointer;margin:18px 10px 0 0}
+button.quiet{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--grid)}
+button:disabled{opacity:.45;cursor:default}
+.notes{border-top:1px solid var(--grid);margin-top:48px;padding-top:20px;color:var(--muted);font-size:14px;max-width:75ch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr);gap:24px}main{padding:24px 16px 40px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Guess a country's wealth without looking at its money</h1>
+<p class="intro">This model sees health, jobs, schooling and infrastructure, never income. Drag the globe, pick a country, then change how people live there and watch the model change its mind.</p>
+<div class="stage">
+  <section class="globe" aria-label="Globe coloured by model probability">
+    <canvas id="globe" aria-hidden="true"></canvas>
+    <div class="tip" id="tip"></div>
+    <div class="legend"><span>Unlikely high income</span><span class="ramp"></span><span>Likely</span></div>
+  </section>
+  <section aria-label="Country explorer">
+    <label class="pick" for="country">Country</label>
+    <select id="country"></select>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <div class="meter"><i id="bar"></i></div>
+    <p class="fact" id="fact"></p>
+    <ul class="sliders" id="sliders"></ul>
+    <button id="more" aria-expanded="false">Show all 17 indicators</button><button id="reset" class="quiet" disabled>Reset values</button>
+  </section>
+</div>
+<p class="notes">Data: World Bank, World Development Indicators (CC BY 4.0), using each country's latest value up to 2024. Income line: $13,935 gross national income per person. The explorer uses the final model fitted on every country; published accuracy comes from held-out countries. Moving a slider shows what the model responds to, not what would happen if a policy changed that number. <a href="https://github.com/Junaid-Ahmed-Rupok/economic_status">Code and method on GitHub</a>, by Sarder Junaid Ahmed.</p>
+</main>
+<script src="vendor/d3-array.min.js"></script>
+<script src="vendor/d3-geo.min.js"></script>
+<script src="data.js"></script>
+<script src="world.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
