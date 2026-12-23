@@ -21,7 +21,7 @@ It still gets the answer right for about nine countries in ten. The interesting 
 
 ![In 2010 the model gave Russia, Latvia and Bulgaria more than a 50% chance of being high income. All three were below the line then and above it by 2024.](assets/backtest.png)
 
-Rewind to 2010 and show the model only what was known up to that year. Among the 135 countries still below the high-income line, it put exactly three above 50%: Russia, Latvia and Bulgaria. All three have since crossed it. Bulgaria is the striking one, since its income was only 57% of the way to the line.
+Rewind to 2010 and give the model only data from that year or earlier. Among the 135 countries still below the high-income line, it put exactly three above 50%: Russia, Latvia and Bulgaria. All three have since crossed it. Bulgaria is the striking one, since its income was only 57% of the high-income line.
 
 In total 14 of those 135 countries crossed by 2024 or 2025, and the model had 6 of its top 10 right.
 
@@ -104,7 +104,7 @@ Decisions worth a look:
 
 - **Leakage is banned by a test.** The label comes from income, so [a test](tests/test_project.py) fails if any money-denominated series becomes a feature.
 - **The past cannot see the future.** Another test corrupts every value after 2010 and checks that the 2010 profiles do not move.
-- **One odd number cannot decide a country.** Palau's carbon dioxide figure is extreme because so few people live there, so each indicator's influence is capped at three standard deviations.
+- **One odd number cannot decide a country.** Palau's carbon dioxide per person is far above any other country's, so each indicator's influence is capped at three standard deviations.
 - **Bad source data is masked in the open.** Fiji's mobile subscriptions jump from 112 to 574 per 100 people in two years. The exclusion is [written down in the configuration](src/economic_status/config.py), not hidden in a notebook.
 - **The numbers on this page are tested.** The build fails if this README drifts from [`metrics.json`](reports/metrics.json).
 
