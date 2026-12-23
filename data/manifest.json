@@ -1,0 +1,31 @@
+{
+  "source": "World Bank, World Development Indicators (CC BY 4.0)",
+  "mirror": "https://raw.githubusercontent.com/open-numbers/ddf--open_numbers--world_development_indicators/master/",
+  "retrieved": "2026-12-24",
+  "rows": 5590,
+  "series": {
+    "life_expectancy": "sp_dyn_le00_in",
+    "infant_mortality": "sp_dyn_imrt_in",
+    "fertility": "sp_dyn_tfrt_in",
+    "population_65_plus": "sp_pop_65up_to_zs",
+    "urban_population": "sp_urb_totl_in_zs",
+    "electricity_access": "eg_elc_accs_zs",
+    "internet_users": "it_net_user_zs",
+    "broadband": "it_net_bbnd_p2",
+    "mobile": "it_cel_sets_p2",
+    "tertiary_enrolment": "se_ter_enrr",
+    "agriculture_jobs": "sl_agr_empl_zs",
+    "vulnerable_jobs": "sl_emp_vuln_zs",
+    "co2_per_capita": "en_ghg_co2_pc_ce_ar5",
+    "basic_water": "sh_h2o_basw_zs",
+    "renewable_energy": "eg_fec_rnew_zs",
+    "physicians": "sh_med_phys_zs",
+    "female_labour": "sl_tlf_cact_fe_zs",
+    "gni_per_capita": "ny_gnp_pcap_cd",
+    "population": "sp_pop_totl"
+  },
+  "sha256": {
+    "wdi_panel.csv": "5ea9451d0fb0ceff6d1680123e7ccbbb37a37e325e129544d278a7d0057c0173",
+    "countries.csv": "f1fc5c5d2ee8fadb5c027f478834a4a06ccaa01ac9d07225780f3e9f10df1b77"
+  }
+}
