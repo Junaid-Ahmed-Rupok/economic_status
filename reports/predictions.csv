@@ -1,0 +1,188 @@
+iso3,name,region,gni_per_capita,high_income,probability
+afg,Afghanistan,south_asia,390.0,0,0.0004
+ago,Angola,sub_saharan_africa,2850.0,0,0.0026
+alb,Albania,europe_central_asia,9910.0,0,0.2523
+and,Andorra,europe_central_asia,47740.0,1,0.8258
+are,UAE,middle_east_north_africa,51550.0,1,0.9107
+arg,Argentina,america,13530.0,0,0.7499
+arm,Armenia,europe_central_asia,7810.0,0,0.3042
+atg,Antigua and Barbuda,america,21200.0,1,0.1928
+aus,Australia,east_asia_pacific,62680.0,1,0.9456
+aut,Austria,europe_central_asia,54760.0,1,0.8811
+aze,Azerbaijan,europe_central_asia,7340.0,0,0.1599
+bdi,Burundi,sub_saharan_africa,250.0,0,0.0004
+bel,Belgium,europe_central_asia,55290.0,1,0.8919
+ben,Benin,sub_saharan_africa,1430.0,0,0.0021
+bfa,Burkina Faso,sub_saharan_africa,850.0,0,0.0006
+bgd,Bangladesh,south_asia,2820.0,0,0.0136
+bgr,Bulgaria,europe_central_asia,15370.0,1,0.7808
+bhr,Bahrain,middle_east_north_africa,28170.0,1,0.8154
+bhs,Bahamas,america,37020.0,1,0.5546
+bih,Bosnia and Herzegovina,europe_central_asia,8810.0,0,0.5099
+blr,Belarus,europe_central_asia,8380.0,0,0.83
+blz,Belize,america,7150.0,0,0.0692
+bol,Bolivia,america,4160.0,0,0.0669
+bra,Brazil,america,9930.0,0,0.4049
+brb,Barbados,america,25360.0,1,0.6184
+brn,Brunei,east_asia_pacific,36020.0,1,0.7243
+btn,Bhutan,south_asia,3910.0,0,0.016
+bwa,Botswana,sub_saharan_africa,7610.0,0,0.0674
+caf,Central African Republic,sub_saharan_africa,510.0,0,0.0002
+can,Canada,america,54110.0,1,0.9215
+che,Switzerland,europe_central_asia,99920.0,1,0.9188
+chl,Chile,america,15840.0,1,0.7003
+chn,China,east_asia_pacific,13660.0,0,0.7219
+civ,Cote d'Ivoire,sub_saharan_africa,2520.0,0,0.0024
+cmr,Cameroon,sub_saharan_africa,1690.0,0,0.0022
+cod,"Congo, Dem. Rep.",sub_saharan_africa,680.0,0,0.0004
+cog,"Congo, Rep.",sub_saharan_africa,2270.0,0,0.0044
+col,Colombia,america,7090.0,0,0.2736
+com,Comoros,sub_saharan_africa,1730.0,0,0.0056
+cpv,Cape Verde,sub_saharan_africa,4940.0,0,0.148
+cri,Costa Rica,america,15710.0,1,0.4211
+cyp,Cyprus,europe_central_asia,32870.0,1,0.8713
+cze,Czech Republic,europe_central_asia,29570.0,1,0.8492
+deu,Germany,europe_central_asia,55090.0,1,0.9244
+dji,Djibouti,middle_east_north_africa,3640.0,0,0.015
+dma,Dominica,america,9930.0,0,0.1942
+dnk,Denmark,europe_central_asia,72540.0,1,0.9148
+dom,Dominican Republic,america,10310.0,0,0.1966
+dza,Algeria,middle_east_north_africa,5370.0,0,0.1326
+ecu,Ecuador,america,6400.0,0,0.1229
+egy,Egypt,middle_east_north_africa,3510.0,0,0.0439
+esp,Spain,europe_central_asia,33550.0,1,0.8955
+est,Estonia,europe_central_asia,28880.0,1,0.8654
+eth,Ethiopia,sub_saharan_africa,1100.0,0,0.0008
+fin,Finland,europe_central_asia,51710.0,1,0.8885
+fji,Fiji,east_asia_pacific,5820.0,0,0.0325
+fra,France,europe_central_asia,45160.0,1,0.8795
+fsm,"Micronesia, Fed. Sts.",east_asia_pacific,4490.0,0,0.0305
+gab,Gabon,sub_saharan_africa,7870.0,0,0.0288
+gbr,UK,europe_central_asia,49320.0,1,0.8628
+geo,Georgia,europe_central_asia,7870.0,0,0.4089
+gha,Ghana,sub_saharan_africa,2260.0,0,0.0095
+gin,Guinea,sub_saharan_africa,1440.0,0,0.0007
+gmb,Gambia,sub_saharan_africa,880.0,0,0.0059
+gnb,Guinea-Bissau,sub_saharan_africa,980.0,0,0.0011
+gnq,Equatorial Guinea,sub_saharan_africa,6050.0,0,0.0105
+grc,Greece,europe_central_asia,22730.0,1,0.8872
+gtm,Guatemala,america,5780.0,0,0.0266
+guy,Guyana,america,26400.0,1,0.0682
+hkg,"Hong Kong, China",east_asia_pacific,57410.0,1,0.9323
+hnd,Honduras,america,3020.0,0,0.0302
+hrv,Croatia,europe_central_asia,22230.0,1,0.7507
+hti,Haiti,america,1730.0,0,0.0024
+hun,Hungary,europe_central_asia,20800.0,1,0.7677
+idn,Indonesia,east_asia_pacific,4920.0,0,0.0415
+ind,India,south_asia,2550.0,0,0.0079
+irl,Ireland,europe_central_asia,80650.0,1,0.8225
+irn,Iran,middle_east_north_africa,5130.0,0,0.204
+irq,Iraq,middle_east_north_africa,6030.0,0,0.0891
+isl,Iceland,europe_central_asia,80910.0,1,0.8969
+isr,Israel,middle_east_north_africa,53090.0,1,0.8426
+ita,Italy,europe_central_asia,38640.0,1,0.8231
+jam,Jamaica,america,7190.0,0,0.1711
+jor,Jordan,middle_east_north_africa,4880.0,0,0.219
+jpn,Japan,east_asia_pacific,37170.0,1,0.9343
+kaz,Kazakhstan,europe_central_asia,12100.0,0,0.5714
+ken,Kenya,sub_saharan_africa,2070.0,0,0.0021
+kgz,Kyrgyz Republic,europe_central_asia,2260.0,0,0.0785
+khm,Cambodia,east_asia_pacific,2550.0,0,0.0255
+kir,Kiribati,east_asia_pacific,3580.0,0,0.024
+kor,South Korea,east_asia_pacific,36750.0,1,0.9357
+kwt,Kuwait,middle_east_north_africa,41110.0,1,0.8082
+lao,Lao,east_asia_pacific,2000.0,0,0.004
+lbn,Lebanon,middle_east_north_africa,3560.0,0,0.2122
+lbr,Liberia,sub_saharan_africa,750.0,0,0.0016
+lby,Libya,middle_east_north_africa,6790.0,0,0.2195
+lca,St. Lucia,america,12840.0,0,0.2393
+lka,Sri Lanka,south_asia,3870.0,0,0.0362
+lso,Lesotho,sub_saharan_africa,1240.0,0,0.0047
+ltu,Lithuania,europe_central_asia,27110.0,1,0.7817
+lux,Luxembourg,europe_central_asia,84650.0,1,0.8678
+lva,Latvia,europe_central_asia,21520.0,1,0.6934
+mac,"Macao, China",east_asia_pacific,69920.0,1,0.8806
+mar,Morocco,middle_east_north_africa,3840.0,0,0.0531
+mda,Moldova,europe_central_asia,6890.0,0,0.1579
+mdg,Madagascar,sub_saharan_africa,520.0,0,0.0006
+mdv,Maldives,south_asia,11540.0,0,0.3503
+mex,Mexico,america,12760.0,0,0.3041
+mhl,Marshall Islands,east_asia_pacific,8510.0,0,0.0496
+mkd,North Macedonia,europe_central_asia,8300.0,0,0.5839
+mli,Mali,sub_saharan_africa,1030.0,0,0.0008
+mlt,Malta,europe_central_asia,36540.0,1,0.9138
+mmr,Myanmar,east_asia_pacific,1210.0,0,0.0048
+mne,Montenegro,europe_central_asia,12210.0,0,0.7275
+mng,Mongolia,east_asia_pacific,5380.0,0,0.2103
+moz,Mozambique,sub_saharan_africa,550.0,0,0.0008
+mrt,Mauritania,sub_saharan_africa,2110.0,0,0.0039
+mus,Mauritius,sub_saharan_africa,12960.0,0,0.3905
+mwi,Malawi,sub_saharan_africa,570.0,0,0.001
+mys,Malaysia,east_asia_pacific,11650.0,0,0.4414
+nam,Namibia,sub_saharan_africa,4290.0,0,0.0212
+ncl,New Caledonia,east_asia_pacific,30070.0,1,0.6535
+ner,Niger,sub_saharan_africa,670.0,0,0.0002
+nga,Nigeria,sub_saharan_africa,1710.0,0,0.0027
+nic,Nicaragua,america,2510.0,0,0.0514
+nld,Netherlands,europe_central_asia,62500.0,1,0.9176
+nor,Norway,europe_central_asia,100030.0,1,0.9318
+npl,Nepal,south_asia,1480.0,0,0.0087
+nru,Nauru,east_asia_pacific,21940.0,1,0.0433
+nzl,New Zealand,east_asia_pacific,47070.0,1,0.87
+omn,Oman,middle_east_north_africa,19520.0,1,0.4846
+pak,Pakistan,south_asia,1430.0,0,0.004
+pan,Panama,america,17950.0,1,0.217
+per,Peru,america,7530.0,0,0.1815
+phl,Philippines,east_asia_pacific,4470.0,0,0.0559
+plw,Palau,east_asia_pacific,16920.0,1,0.499
+png,Papua New Guinea,east_asia_pacific,2860.0,0,0.0014
+pol,Poland,europe_central_asia,21590.0,1,0.7254
+prt,Portugal,europe_central_asia,26940.0,1,0.8978
+pry,Paraguay,america,6290.0,0,0.1888
+pse,Palestine,middle_east_north_africa,2980.0,0,0.0791
+pyf,French Polynesia,east_asia_pacific,24100.0,1,0.5997
+qat,Qatar,middle_east_north_africa,76570.0,1,0.9078
+rou,Romania,europe_central_asia,17600.0,1,0.5733
+rus,Russia,europe_central_asia,15330.0,1,0.8489
+rwa,Rwanda,sub_saharan_africa,1070.0,0,0.0038
+sau,Saudi Arabia,middle_east_north_africa,35990.0,1,0.8455
+sdn,Sudan,sub_saharan_africa,710.0,0,0.0027
+sen,Senegal,sub_saharan_africa,1630.0,0,0.0065
+sgp,Singapore,east_asia_pacific,75820.0,1,0.9135
+slb,Solomon Islands,east_asia_pacific,1910.0,0,0.0076
+sle,Sierra Leone,sub_saharan_africa,820.0,0,0.001
+slv,El Salvador,america,5070.0,0,0.1379
+som,Somalia,sub_saharan_africa,620.0,0,0.0011
+srb,Serbia,europe_central_asia,11610.0,0,0.5501
+stp,Sao Tome and Principe,sub_saharan_africa,2910.0,0,0.02
+sur,Suriname,america,5690.0,0,0.2232
+svk,Slovak Republic,europe_central_asia,23560.0,1,0.7473
+svn,Slovenia,europe_central_asia,31790.0,1,0.8237
+swe,Sweden,europe_central_asia,58510.0,1,0.9071
+swz,Eswatini,sub_saharan_africa,3440.0,0,0.0143
+syc,Seychelles,sub_saharan_africa,17700.0,1,0.4111
+tcd,Chad,sub_saharan_africa,930.0,0,0.0001
+tgo,Togo,sub_saharan_africa,1220.0,0,0.0015
+tha,Thailand,east_asia_pacific,7130.0,0,0.2046
+tjk,Tajikistan,europe_central_asia,1650.0,0,0.0099
+tkm,Turkmenistan,europe_central_asia,5640.0,0,0.0837
+tls,Timor-Leste,east_asia_pacific,1650.0,0,0.007
+ton,Tonga,east_asia_pacific,6270.0,0,0.045
+tto,Trinidad and Tobago,america,19290.0,1,0.6247
+tun,Tunisia,middle_east_north_africa,3880.0,0,0.1756
+tur,Turkey,europe_central_asia,13430.0,0,0.4466
+tuv,Tuvalu,east_asia_pacific,7970.0,0,0.0685
+tza,Tanzania,sub_saharan_africa,1210.0,0,0.0013
+uga,Uganda,sub_saharan_africa,1010.0,0,0.0012
+ukr,Ukraine,europe_central_asia,5230.0,0,0.5217
+ury,Uruguay,america,22000.0,1,0.6904
+usa,USA,america,82910.0,1,0.9111
+uzb,Uzbekistan,europe_central_asia,3170.0,0,0.174
+vct,St. Vincent and the Grenadines,america,11210.0,0,0.2849
+ven,Venezuela,america,3840.0,0,0.1255
+vnm,Vietnam,east_asia_pacific,4490.0,0,0.1508
+vut,Vanuatu,east_asia_pacific,4130.0,0,0.0106
+wsm,Samoa,east_asia_pacific,5040.0,0,0.0156
+zaf,South Africa,sub_saharan_africa,6110.0,0,0.1475
+zmb,Zambia,sub_saharan_africa,1190.0,0,0.0016
+zwe,Zimbabwe,sub_saharan_africa,2400.0,0,0.001
