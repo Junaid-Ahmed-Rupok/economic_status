@@ -105,7 +105,7 @@ flowchart TB
     data --> model --> evidence --> outputs
     classDef node fill:#0C2130,stroke:#C98A1B,color:#EAF1EC
     class A,B,C,D,E,F,G,H,I,J,K,L node
-    classDef stage fill:#1E3A4B,stroke:#51616B,color:#EAF1EC
+    classDef stage fill:#DCE6E4,stroke:#9DB4B8,color:#0C2130
     class data,model,evidence,outputs stage
 ```
 
