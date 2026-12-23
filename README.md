@@ -85,19 +85,26 @@ Version 2 starts again from real data and turns each of those failures into an a
 ## How it is built
 
 ```mermaid
-flowchart LR
-    A[World Bank<br/>indicators] --> B[Validate<br/>ranges, duplicates]
-    B --> C[Versioned snapshot<br/>+ checksums]
-    C --> D[Country profiles<br/>no future data]
-    D --> E[Benchmark<br/>identical folds]
-    E --> F{Simplest model<br/>within 1 SE}
-    F --> G[Held-out scores]
-    F --> H[Backtests<br/>2006 to 2015]
-    F --> I[Explanations]
-    G & H & I --> J[metrics.json]
-    J --> K[Figures and README]
-    J --> L[Dashboard]
-    F --> M[Browser explorer]
+flowchart TB
+    subgraph data[Data]
+        direction LR
+        A[World Bank indicators] --> B[Check ranges and duplicates] --> C[Snapshot with checksums]
+    end
+    subgraph model[Model]
+        direction LR
+        D[Country profiles, no future data] --> E[Benchmark on identical folds] --> F[Simplest model within 1 SE]
+    end
+    subgraph evidence[Evidence]
+        direction LR
+        G[Held-out scores] ~~~ H[Backtests 2006 to 2015] ~~~ I[Explanations]
+    end
+    subgraph outputs[Outputs]
+        direction LR
+        J[Figures and tested README] ~~~ K[Streamlit dashboard] ~~~ L[Browser explorer]
+    end
+    data --> model --> evidence --> outputs
+    classDef node fill:#0C2130,stroke:#C98A1B,color:#EAF1EC
+    class A,B,C,D,E,F,G,H,I,J,K,L node
 ```
 
 Decisions worth a look:
